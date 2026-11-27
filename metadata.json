@@ -1,0 +1,6 @@
+{
+  "name": "BAS — Balança Acessoria e Serviços, LDA",
+  "description": "Venda, reparação, calibração e manutenção de balanças comerciais, industriais, de precisão e acessórios em Maputo, Moçambique.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

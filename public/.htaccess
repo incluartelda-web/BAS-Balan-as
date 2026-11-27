@@ -1,0 +1,23 @@
+# Configuração Apache / LiteSpeed para Hostinger (SPA Estático)
+Options -MultiViews
+RewriteEngine On
+
+# Redireciona pedidos que não correspondam a ficheiros ou pastas reais para index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [QSA,L]
+
+# Compressão GZIP para carregamento mais rápido
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+# Cache de ficheiros estáticos (imagens, CSS e JS)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
